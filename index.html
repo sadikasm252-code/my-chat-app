@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>شات روبوت ذكي</title>
+  <style>
+    body { font-family: Arial; background: #f0f0f0; padding: 20px; }
+    h1 { color: #333; }
+    input { padding: 10px; width: 65%; border: 1px solid #ccc; border-radius: 5px; }
+    button { padding: 10px; margin-left: 5px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #45a049; }
+    #clear { background: #f44336; }
+    #clear:hover { background: #d32f2f; }
+    #chat { margin-top: 20px; background: white; padding: 10px; border-radius: 5px; min-height: 180px; overflow-y: auto; }
+    .user { background: #e0f7fa; padding: 6px 10px; margin: 5px 0; border-radius: 5px; }
+    .bot { background: #ffe0b2; padding: 6px 10px; margin: 5px 0; border-radius: 5px; }
+  </style>
+</head>
+<body>
+
+<h1>💬 شات روبوت صغير</h1>
+
+<input type="text" id="msg" placeholder="كتب رسالة هنا">
+<button onclick="send()">إرسال</button>
+<button id="clear" onclick="clearChat()">مسح</button>
+
+<div id="chat"></div>
+
+<script>
+  function send() {
+    var input = document.getElementById("msg");
+    var text = input.value.trim();
+    if(text === "") return;
+
+    var chat = document.getElementById("chat");
+    chat.innerHTML += '<div class="user">أنت: ' + text + '</div>';
+
+    var t = text.toLowerCase();
+    var reply = "الروبوت: ما فهمتش مزيان، عاود شرح 😅";
+
+    if(t.includes("سلام")) reply = "الروبوت: وعليكم السلام ورحمة الله 🌸";
+    else if(t.includes("كيف")) reply = "الروبوت: الحمد لله بخير 😊";
+    else if(t.includes("اسمك")) reply = "الروبوت: أنا روبوت صغير 🤖";
+    else if(t.includes("شنو كتدير")) reply = "الروبوت: كنهدّر معاك وكنتعلم البرمجة 😎";
+    else if(t.includes("حزين") || t.includes("مكتئب")) reply = "الروبوت: أنا هنا نسمع ليك 🤍 هدر براحتك";
+    else if(t.includes("شكرا")) reply = "الروبوت: العفو 😊";
+
+    chat.innerHTML += '<div class="bot">' + reply + '</div>';
+
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function clearChat() {
+    document.getElementById("chat").innerHTML = "";
+  }
+</script>
+
+</body>
+</html>
+      
